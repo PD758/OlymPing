@@ -70,17 +70,20 @@ events:
         advancement_paths: [["vosh:german-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Республика Башкортостан"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-06T00:00:00+03:00"
+        ends_at: "2027-04-12T00:00:00+03:00"
 
   - id: vosh:literature-2026
     source_kind: VOSH
     title: "ВсОШ — литература"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация открыта, сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 15 октября: 9–11 классы: 2 ноября, 16:00; 7–8 классы: 3 ноября, 16:00. Время московское. Распределение участников опубликовано 28 октября. Длительность: 7–8 классы — 180 минут, 9–11 классы — 235 минут. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, сменная обувь. Предварительные результаты муниципального этапа будут опубликованы 1 декабря."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация открыта, сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 15 октября: 9–11 классы: 2 ноября, 16:00; 7–8 классы: 3 ноября, 16:00. Время московское. Распределение участников опубликовано 28 октября. Длительность: 7–8 классы — 180 минут, 9–11 классы — 235 минут. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, сменная обувь. Публикация предварительных результатов муниципального этапа перенесена с 1 на 4 декабря."
     category: humanities
     tags: [vosh, literature]
     url: https://vos.olimpiada.ru/subject/litr
@@ -127,7 +130,7 @@ events:
         source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-munitsipalnyy-etap-po-literature-i-organizatsionnaya-informatsiya-2026-10-28
         starts_at: "2026-11-02T00:00:00+03:00"
         ends_at: "2026-11-04T00:00:00+03:00"
-        results_at: "2026-12-01T20:00:00+03:00"
+        results_at: "2026-12-04T20:00:00+03:00"
 
       - id: vosh:literature-2026:regional-stage
         advancement_paths: [["vosh:literature-2026:municipal-stage"]]
@@ -146,12 +149,15 @@ events:
         advancement_paths: [["vosh:literature-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Свердловская область"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-07T00:00:00+03:00"
+        ends_at: "2027-04-14T00:00:00+03:00"
 
   - id: vosh:technology-home-2026
     source_kind: VOSH
@@ -233,12 +239,15 @@ events:
         advancement_paths: [["vosh:technology-home-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-17T00:00:00+03:00"
+        ends_at: "2027-04-24T00:00:00+03:00"
 
   - id: vosh:technology-technical-2026
     source_kind: VOSH
@@ -320,12 +329,15 @@ events:
         advancement_paths: [["vosh:technology-technical-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-17T00:00:00+03:00"
+        ends_at: "2027-04-24T00:00:00+03:00"
 
   - id: vosh:english-2026
     source_kind: VOSH
@@ -397,12 +409,15 @@ events:
         advancement_paths: [["vosh:english-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Псковская область"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-23T00:00:00+03:00"
+        ends_at: "2027-05-01T00:00:00+03:00"
 
   - id: vosh:social-science-2026
     source_kind: VOSH
@@ -474,12 +489,15 @@ events:
         advancement_paths: [["vosh:social-science-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Республика Татарстан"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-13T00:00:00+03:00"
+        ends_at: "2027-04-21T00:00:00+03:00"
 
   - id: vosh:obzr-2026
     source_kind: VOSH
@@ -562,12 +580,15 @@ events:
         advancement_paths: [["vosh:obzr-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Республика Мордовия"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-22T00:00:00+03:00"
+        ends_at: "2027-05-01T00:00:00+03:00"
 
   - id: vosh:russian-2026
     source_kind: VOSH
@@ -638,12 +659,15 @@ events:
         advancement_paths: [["vosh:russian-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Федеральная территория «Сириус»"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-27T00:00:00+03:00"
+        ends_at: "2027-04-04T00:00:00+03:00"
 
   - id: vosh:astronomy-2026
     source_kind: VOSH
@@ -715,12 +739,15 @@ events:
         advancement_paths: [["vosh:astronomy-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Ульяновская область"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-19T00:00:00+03:00"
+        ends_at: "2027-04-27T00:00:00+03:00"
 
   - id: vosh:physical-culture-2026
     source_kind: VOSH
@@ -802,12 +829,15 @@ events:
         advancement_paths: [["vosh:physical-culture-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Московская область"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-17T00:00:00+03:00"
+        ends_at: "2027-04-24T00:00:00+03:00"
 
   - id: vosh:history-2026
     source_kind: VOSH
@@ -879,12 +909,15 @@ events:
         advancement_paths: [["vosh:history-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Республика Северная Осетия – Алания"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-18T00:00:00+03:00"
+        ends_at: "2027-03-26T00:00:00+03:00"
 
   - id: vosh:italian-2026
     source_kind: VOSH
@@ -955,17 +988,20 @@ events:
         advancement_paths: [["vosh:italian-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-15T00:00:00+03:00"
+        ends_at: "2027-03-21T00:00:00+03:00"
 
   - id: vosh:art-2026
     source_kind: VOSH
     title: "ВсОШ — искусство (МХК)"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация и сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 28 октября: 7–11 классы: 9 ноября, 16:00. Время московское. Длительность — 235 минут. В заданиях есть видео- и аудиофайлы — нужны проводные наушники. Распределение участников опубликовано 5 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, наушники с длинным проводом, ручка для черновика, сменная обувь. Предварительные результаты муниципального этапа будут опубликованы 2 декабря."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация и сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 28 октября: 7–11 классы: 9 ноября, 16:00. Время московское. Длительность — 235 минут. В заданиях есть видео- и аудиофайлы — нужны проводные наушники. Распределение участников опубликовано 5 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, наушники с длинным проводом, ручка для черновика, сменная обувь. Предварительные результаты муниципального этапа опубликованы 2 декабря."
     category: arts
     tags: [vosh, art, mkhk]
     url: https://vos.olimpiada.ru/subject/amxk
@@ -1012,7 +1048,7 @@ events:
         source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-munitsipalnyy-etap-po-iskusstvu-mkhk-i-organizatsionnaya-informatsiya-2026-11-05
         starts_at: "2026-11-09T16:00:00+03:00"
         ends_at: "2026-11-09T19:55:00+03:00"
-        results_at: "2026-12-02T20:00:00+03:00"
+        results_at: "2026-12-02T21:35:00+03:00"
 
       - id: vosh:art-2026:regional-stage
         advancement_paths: [["vosh:art-2026:municipal-stage"]]
@@ -1031,12 +1067,15 @@ events:
         advancement_paths: [["vosh:art-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Московская область"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-26T00:00:00+03:00"
+        ends_at: "2027-05-03T00:00:00+03:00"
 
   - id: vosh:physics-2026
     source_kind: VOSH
@@ -1108,17 +1147,20 @@ events:
         advancement_paths: [["vosh:physics-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Федеральная территория «Сириус»"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-05T00:00:00+03:00"
+        ends_at: "2027-04-12T00:00:00+03:00"
 
   - id: vosh:spanish-2026
     source_kind: VOSH
     title: "ВсОШ — испанский язык"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация и сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 7–11 классы: 1 декабря, 16:00. Время московское. Длительность — 135 минут. В заданиях есть аудиофайлы — нужны проводные наушники. Распределение участников опубликовано 25 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, наушники с длинным проводом, ручка для черновика, сменная обувь."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация и сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 7–11 классы: 1 декабря, 16:00. Время московское. Длительность — 135 минут. В заданиях есть аудиофайлы — нужны проводные наушники. Распределение участников опубликовано 25 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, наушники с длинным проводом, ручка для черновика, сменная обувь. Предварительные результаты муниципального этапа будут опубликованы 4 декабря."
     category: languages
     tags: [vosh, spanish]
     url: https://vos.olimpiada.ru/subject/span
@@ -1165,6 +1207,7 @@ events:
         source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-munitsipalnyy-etap-po-ispanskomu-yazyku-i-organizatsionnaya-informatsiya-2026-11-25
         starts_at: "2026-12-01T16:00:00+03:00"
         ends_at: "2026-12-01T18:15:00+03:00"
+        results_at: "2026-12-04T20:00:00+03:00"
 
       - id: vosh:spanish-2026:regional-stage
         advancement_paths: [["vosh:spanish-2026:municipal-stage"]]
@@ -1184,17 +1227,20 @@ events:
         advancement_paths: [["vosh:spanish-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-15T00:00:00+03:00"
+        ends_at: "2027-03-21T00:00:00+03:00"
 
   - id: vosh:informatics-robotics-2026
     source_kind: VOSH
     title: "ВсОШ по информатике — робототехника"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация и сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 28 октября: теория: 12 ноября, 16:00 (7–8 классы — 120 минут, 9–11 классы — 180 минут по изменению от 9 ноября; нужен калькулятор); практика: 22 ноября, 10:00 для 7–8 классов (150 минут) и 15:00 для 9–11 классов (120 минут). Время московское. Распределение на теоретический тур опубликовано 6 ноября, на практический — 18 ноября; предварительные результаты теоретического тура опубликованы 25 ноября. С собой на теорию: документ с фотографией, логин и пароль МЭШ, листок участника, калькулятор, ручка для черновика, сменная обувь. Итоги — по сумме теоретического и практического туров."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; регистрация и сроки школьного этапа подтверждены организатором. Муниципальный этап — по предметным требованиям, опубликованным 28 октября: теория: 12 ноября, 16:00 (7–8 классы — 120 минут, 9–11 классы — 180 минут по изменению от 9 ноября; нужен калькулятор); практика: 22 ноября, 10:00 для 7–8 классов (150 минут) и 15:00 для 9–11 классов (120 минут). Время московское. Распределение на теоретический тур опубликовано 6 ноября, на практический — 18 ноября; предварительные результаты теоретического тура опубликованы 25 ноября, практического — 30 ноября. С собой на теорию: документ с фотографией, логин и пароль МЭШ, листок участника, калькулятор, ручка для черновика, сменная обувь. Итоги — по сумме теоретического и практического туров. Предварительные проходные баллы на региональный этап опубликованы 3 декабря."
     category: robotics
     tags: [vosh, informatics, robotics]
     url: https://vos.olimpiada.ru/subject/robo
@@ -1252,6 +1298,7 @@ events:
         source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-teoreticheskiy-tur-munitsipalnogo-etapa-po-robototekhnike-i-organizatsionnaya-informatsiya-2026-11-06
         starts_at: "2026-11-12T00:00:00+03:00"
         ends_at: "2026-11-23T00:00:00+03:00"
+        results_at: "2026-11-30T12:10:00+03:00"
 
       - id: vosh:informatics-robotics-2026:regional-stage
         advancement_paths: [["vosh:informatics-robotics-2026:municipal-stage"]]
@@ -1271,12 +1318,15 @@ events:
         advancement_paths: [["vosh:informatics-robotics-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-23T00:00:00+03:00"
+        ends_at: "2027-05-01T00:00:00+03:00"
 
   - id: vosh:geography-2026
     source_kind: VOSH
@@ -1347,12 +1397,15 @@ events:
         advancement_paths: [["vosh:geography-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Вологодская область"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-22T00:00:00+03:00"
+        ends_at: "2027-04-28T00:00:00+03:00"
 
   - id: vosh:biology-2026
     source_kind: VOSH
@@ -1424,17 +1477,20 @@ events:
         advancement_paths: [["vosh:biology-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-24T00:00:00+03:00"
+        ends_at: "2027-05-01T00:00:00+03:00"
 
   - id: vosh:french-2026
     source_kind: VOSH
     title: "ВсОШ — французский язык"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 28 октября: 7–11 классы: 12 ноября, 16:00. Время московское. Длительность: 7–8 классы — 80 минут, 9–11 классы — 205 минут. В заданиях есть аудиофайлы — нужны проводные наушники. Распределение участников опубликовано 6 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, наушники с длинным проводом, ручка для черновика, сменная обувь; для заданий нужна французская раскладка клавиатуры. Предварительные результаты муниципального этапа будут опубликованы 30 ноября."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 28 октября: 7–11 классы: 12 ноября, 16:00. Время московское. Длительность: 7–8 классы — 80 минут, 9–11 классы — 205 минут. В заданиях есть аудиофайлы — нужны проводные наушники. Распределение участников опубликовано 6 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, наушники с длинным проводом, ручка для черновика, сменная обувь; для заданий нужна французская раскладка клавиатуры. Предварительные результаты муниципального этапа опубликованы 30 ноября."
     category: languages
     tags: [vosh, french]
     url: https://vos.olimpiada.ru/subject/fren
@@ -1481,7 +1537,7 @@ events:
         source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-munitsipalnyy-etap-po-frantsuzskomu-yazyku-i-organizatsionnaya-informatsiya-2026-11-06
         starts_at: "2026-11-12T16:00:00+03:00"
         ends_at: "2026-11-12T19:25:00+03:00"
-        results_at: "2026-11-30T20:00:00+03:00"
+        results_at: "2026-11-30T20:45:00+03:00"
 
       - id: vosh:french-2026:regional-stage
         advancement_paths: [["vosh:french-2026:municipal-stage"]]
@@ -1501,12 +1557,15 @@ events:
         advancement_paths: [["vosh:french-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-15T00:00:00+03:00"
+        ends_at: "2027-04-21T00:00:00+03:00"
 
   - id: vosh:ecology-2026
     source_kind: VOSH
@@ -1578,17 +1637,20 @@ events:
         advancement_paths: [["vosh:ecology-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Республика Татарстан"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-27T00:00:00+03:00"
+        ends_at: "2027-04-02T00:00:00+03:00"
 
   - id: vosh:mathematics-2026
     source_kind: VOSH
     title: "ВсОШ — математика"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 9 класс: 25 ноября, 16:00 (1 тур, 120 минут) и 5 декабря, 10:00 (2 тур на бумаге, 180 минут; нужны чёрные гелевые ручки, линейка и циркуль); 8 класс: 2 декабря, 16:00 (перенесено с 3 декабря); 7 класс: 8 декабря, 16:00 (перенесено 12 ноября); 10–11 классы: 4 декабря, 16:00; 7–8 и 10–11 классы — 120 минут. Время московское. Распределение 9 класса на первый тур опубликовано 20 ноября, 7–8 и 10–11 классов — 25 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, ручка для черновика, сменная обувь. Предварительные результаты первого тура 9 класса опубликованы 26 ноября; проходные баллы на второй тур планируется опубликовать 30 ноября, отдельную регистрацию на второй тур — открыть 1 декабря."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 9 класс: 25 ноября, 16:00 (1 тур, 120 минут) и 5 декабря, 10:00 (2 тур на бумаге, 180 минут; нужны чёрные гелевые ручки, линейка и циркуль); 8 класс: 2 декабря, 16:00 (перенесено с 3 декабря); 7 класс: 8 декабря, 16:00 (перенесено 12 ноября); 10–11 классы: 4 декабря, 16:00; 7–8 и 10–11 классы — 120 минут. Время московское. Распределение 9 класса на первый тур опубликовано 20 ноября, 7–8 и 10–11 классов — 25 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, ручка для черновика, сменная обувь. Предварительные результаты первого тура 9 класса опубликованы 26 ноября; проходные баллы на второй тур (16 и более баллов) опубликованы 30 ноября, распределение на второй тур — 2 декабря; отдельная регистрация на второй тур открыта до 23:59 5 декабря."
     category: mathematics
     tags: [vosh, mathematics]
     url: https://vos.olimpiada.ru/subject/math
@@ -1654,17 +1716,20 @@ events:
         advancement_paths: [["vosh:mathematics-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Федеральная территория «Сириус»"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-13T00:00:00+03:00"
+        ends_at: "2027-04-20T00:00:00+03:00"
 
   - id: vosh:law-2026
     source_kind: VOSH
     title: "ВсОШ — право"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 10–11 классы: 27 ноября, 16:00; 7–9 классы: 30 ноября, 16:00. Время московское. Длительность: 7–8 классы — 120 минут, 9–11 классы — 180 минут. Распределение участников опубликовано 20 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, ручка для черновика, сменная обувь."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 10–11 классы: 27 ноября, 16:00; 7–9 классы: 30 ноября, 16:00. Время московское. Длительность: 7–8 классы — 120 минут, 9–11 классы — 180 минут. Распределение участников опубликовано 20 ноября. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, ручка для черновика, сменная обувь. Предварительные результаты муниципального этапа будут опубликованы 4 декабря."
     category: law
     tags: [vosh, law]
     url: https://vos.olimpiada.ru/subject/law
@@ -1711,6 +1776,7 @@ events:
         source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-munitsipalnyy-etap-po-pravu-i-organizatsionnaya-informatsiya-2026-11-20
         starts_at: "2026-11-27T00:00:00+03:00"
         ends_at: "2026-12-01T00:00:00+03:00"
+        results_at: "2026-12-04T20:00:00+03:00"
 
       - id: vosh:law-2026:regional-stage
         advancement_paths: [["vosh:law-2026:municipal-stage"]]
@@ -1729,12 +1795,15 @@ events:
         advancement_paths: [["vosh:law-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-05T00:00:00+03:00"
+        ends_at: "2027-04-13T00:00:00+03:00"
 
   - id: vosh:chemistry-2026
     source_kind: VOSH
@@ -1806,12 +1875,15 @@ events:
         advancement_paths: [["vosh:chemistry-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Ямало-Ненецкий автономный округ"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-20T00:00:00+03:00"
+        ends_at: "2027-03-30T00:00:00+03:00"
 
   - id: vosh:chinese-2026
     source_kind: VOSH
@@ -1882,17 +1954,20 @@ events:
         advancement_paths: [["vosh:chinese-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Хабаровский край"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-21T00:00:00+03:00"
+        ends_at: "2027-03-27T00:00:00+03:00"
 
   - id: vosh:informatics-programming-2026
     source_kind: VOSH
     title: "ВсОШ по информатике — программирование"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. График муниципального этапа утверждён приказом ДОНМ № Пр-806 (опубликован 27 октября): 7–11 классы: 17 декабря, 16:00. Время московское. В таблице предметных требований пока указаны только дата, время и форма — письменный тур очно за компьютером; длительность и что взять с собой ещё не опубликованы — организатор выкладывает требования не позднее чем за 5 дней до тура."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. График муниципального этапа утверждён приказом ДОНМ № Пр-806 (опубликован 27 октября): 7–11 классы: 17 декабря, 16:00. Время московское. Требования к проведению опубликованы 1 декабря: письменный тур очно за компьютером; длительность: 7–8 классы — 120 минут, 9–11 классы — 180 минут. Распределение участников и что взять с собой пока не опубликованы."
     category: informatics
     tags: [vosh, informatics, programming]
     url: https://vos.olimpiada.ru/subject/prog
@@ -1936,8 +2011,9 @@ events:
         format: "очно"
         location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/upload/files/files-2026-27/mun/pr-donm-806-ot-07-10-2026-pril2.pdf
+        source_url: https://vos.olimpiada.ru/news/trebovaniya-k-provedeniyu-munitsipalnogo-etapa-po-programmirovaniyu-2026-12-01
         starts_at: "2026-12-17T16:00:00+03:00"
+        ends_at: "2026-12-17T19:00:00+03:00"
 
       - id: vosh:informatics-programming-2026:regional-stage
         advancement_paths: [["vosh:informatics-programming-2026:municipal-stage"]]
@@ -1957,12 +2033,15 @@ events:
         advancement_paths: [["vosh:informatics-programming-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Санкт-Петербург"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-23T00:00:00+03:00"
+        ends_at: "2027-04-30T00:00:00+03:00"
 
   - id: vosh:informatics-security-2026
     source_kind: VOSH
@@ -2033,17 +2112,20 @@ events:
         advancement_paths: [["vosh:informatics-security-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-23T00:00:00+03:00"
+        ends_at: "2027-05-01T00:00:00+03:00"
 
   - id: vosh:economics-2026
     source_kind: VOSH
     title: "ВсОШ — экономика"
-    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 10–11 классы: 10 декабря, 16:00; 7–9 классы: 11 декабря, 16:00. Время московское. Длительность: 7–8 классы — 120 минут, 9–11 классы — 180 минут; нужен калькулятор."
+    description: "Школьный этап ВсОШ в Москве в 2026/27 учебном году; школьный график утверждён приказом ДОНМ № Пр-677, опубликованным 1 октября. Муниципальный этап — по предметным требованиям, опубликованным 30 октября: 10–11 классы: 10 декабря, 16:00; 7–9 классы: 11 декабря, 16:00. Время московское. Длительность: 7–8 классы — 120 минут, 9–11 классы — 180 минут; нужен калькулятор. Распределение участников опубликовано 1 декабря. С собой: документ с фотографией, логин и пароль МЭШ, листок участника, ручка для черновика, калькулятор, сменная обувь."
     category: economics
     tags: [vosh, economics]
     url: https://vos.olimpiada.ru/subject/econ
@@ -2087,7 +2169,7 @@ events:
         format: "очно"
         location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/2026/okrug/treb
+        source_url: https://vos.olimpiada.ru/news/raspredelenie-uchastnikov-na-munitsipalnyy-etap-po-ekonomike-i-organizatsionnaya-informatsiya-2026-12-01
         starts_at: "2026-12-10T00:00:00+03:00"
         ends_at: "2026-12-12T00:00:00+03:00"
 
@@ -2108,12 +2190,15 @@ events:
         advancement_paths: [["vosh:economics-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Москва"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-03-17T00:00:00+03:00"
+        ends_at: "2027-03-25T00:00:00+03:00"
 
   - id: vosh:informatics-ai-2026
     source_kind: VOSH
@@ -2184,9 +2269,12 @@ events:
         advancement_paths: [["vosh:informatics-ai-2026:regional-stage"]]
         terminal: true
         kind: final
-        title: "Заключительный этап — дата уточняется"
-        precision: unknown
-        status: tbd
+        title: "Заключительный этап"
+        precision: window
+        status: confirmed
         format: "очно"
+        location: "Санкт-Петербург"
         is_online: false
-        source_url: https://vos.olimpiada.ru/
+        source_url: https://vos.olimpiada.ru/news/croki-i-mesta-provedeniya-zaklyuchitelnogo-etapa-vserossiyskoy-olimpiady-2026-12-02
+        starts_at: "2027-04-23T00:00:00+03:00"
+        ends_at: "2027-04-30T00:00:00+03:00"

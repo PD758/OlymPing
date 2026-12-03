@@ -3,12 +3,12 @@ events:
   - id: other:yandex-cup-analytics-2026
     source_kind: OTHER
     title: "Yandex Cup — Аналитика"
-    description: "Международный чемпионат Яндекса по аналитике и Data Science. У школьников от 14 лет есть отдельный юниорский поток."
+    description: "Международный чемпионат Яндекса по аналитике и Data Science. У школьников от 14 лет есть отдельный юниорский поток. На сайте yandex.ru/cup объявлено: «Мы перенесли Yandex Cup на 2027 год» (дата объявления не указана). Итогов и новостей об очном финале 27–29 ноября 2026 года нет, официальный канал t.me/yandex_cup молчит с 7 октября. Проводились ли пробный тур и квалификация 2026 года, организатор не сообщал."
     category: data-analysis
     tags: [programming, informatics, data-analysis, yandex-cup]
     url: https://yandex.ru/cup/analytics
     source_url: https://yandex.ru/cup/analytics
-    status: confirmed
+    status: cancelled
     format: "пробный и квалификационный туры онлайн; финал очно"
     location: "Москва (финал)"
     restrictions: "Юниорский поток: с 14 лет, с письменным согласием и под наблюдением законного представителя"
@@ -48,20 +48,20 @@ events:
         starts_at: "2026-11-27T00:00:00+03:00"
         ends_at: "2026-11-30T00:00:00+03:00"
         precision: window
-        status: confirmed
+        status: cancelled
         is_online: false
         location: "Москва"
-        source_url: https://yandex.ru/cup/regulations
+        source_url: https://yandex.ru/cup/
 
   - id: other:yandex-cup-algorithm-2026
     source_kind: OTHER
     title: "Yandex Cup — Алгоритм"
-    description: "Международный чемпионат Яндекса по спортивному программированию. У школьников от 14 лет есть отдельный юниорский поток."
+    description: "Международный чемпионат Яндекса по спортивному программированию. У школьников от 14 лет есть отдельный юниорский поток. На сайте yandex.ru/cup объявлено: «Мы перенесли Yandex Cup на 2027 год» (дата объявления не указана). Итогов и новостей об очном финале 27–29 ноября 2026 года нет, официальный канал t.me/yandex_cup молчит с 7 октября. Проводились ли пробный тур и квалификация 2026 года, организатор не сообщал."
     category: informatics
     tags: [programming, algorithms, informatics, yandex-cup]
     url: https://yandex.ru/cup/algorithm
     source_url: https://yandex.ru/cup/algorithm
-    status: confirmed
+    status: cancelled
     format: "пробный и квалификационный туры онлайн; финал очно"
     location: "Москва (финал)"
     restrictions: "Юниорский поток: с 14 лет, с письменным согласием и под наблюдением законного представителя"
@@ -101,20 +101,20 @@ events:
         starts_at: "2026-11-27T00:00:00+03:00"
         ends_at: "2026-11-30T00:00:00+03:00"
         precision: window
-        status: confirmed
+        status: cancelled
         is_online: false
         location: "Москва"
-        source_url: https://yandex.ru/cup/regulations
+        source_url: https://yandex.ru/cup/
 
   - id: other:yandex-cup-machine-learning-2026
     source_kind: OTHER
     title: "Yandex Cup — Машинное обучение"
-    description: "Международный чемпионат Яндекса по машинному обучению. У школьников от 14 лет есть отдельный юниорский поток."
+    description: "Международный чемпионат Яндекса по машинному обучению. У школьников от 14 лет есть отдельный юниорский поток. На сайте yandex.ru/cup объявлено: «Мы перенесли Yandex Cup на 2027 год» (дата объявления не указана). Итогов и новостей об очном финале 27–29 ноября 2026 года нет, официальный канал t.me/yandex_cup молчит с 7 октября. Проводились ли пробный тур и квалификация 2026 года, организатор не сообщал."
     category: artificial-intelligence
     tags: [ai, programming, informatics, machine-learning, yandex-cup]
     url: https://yandex.ru/cup/ml
     source_url: https://yandex.ru/cup/ml
-    status: confirmed
+    status: cancelled
     format: "квалификация онлайн; финал очно"
     location: "Москва (финал)"
     restrictions: "Юниорский поток: с 14 лет, с письменным согласием и под наблюдением законного представителя"
@@ -146,7 +146,7 @@ events:
         starts_at: "2026-11-27T00:00:00+03:00"
         ends_at: "2026-11-30T00:00:00+03:00"
         precision: window
-        status: confirmed
+        status: cancelled
         is_online: false
         location: "Москва"
-        source_url: https://yandex.ru/cup/regulations
+        source_url: https://yandex.ru/cup/

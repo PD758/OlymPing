@@ -269,22 +269,38 @@ events:
   - id: rsosh:itmo-open-informatics-2026
     source_kind: RSOSH
     title: "Открытая олимпиада школьников ИТМО — информатика"
-    description: "Открытая олимпиада школьников Университета ИТМО по информатике."
+    description: "Открытая олимпиада школьников Университета ИТМО по информатике, 2026/27. Календарный план опубликован 1 декабря: публичный разбор заданий 14–20 декабря 2026, демоверсия 18–24 января 2027, отборочный этап дистанционно 5–8 февраля 2027, заключительный этап очно 21 марта 2027 (площадки объявят позднее). Участие — после регистрации на olymp.itmo.ru, доступ к заданиям открывается автоматически."
     category: informatics
     tags: [rsosh, itmo, informatics]
-    url: https://abit.itmo.ru/bachelor/olymp
-    source_url: https://abit.itmo.ru/bachelor/olymp
-    status: tbd
+    url: https://olymp.itmo.ru/p/inf2027/6416
+    source_url: https://olymp.itmo.ru/p/inf2027/6416
+    status: confirmed
     restrictions: "5–11 классы"
     min_grade: 5
     max_grade: 11
     milestones:
       - id: rsosh:itmo-open-informatics-2026:schedule
+        advancement_paths: []
         kind: qualifier
-        title: "Расписание 2026/27"
-        precision: unknown
-        status: tbd
-        source_url: https://abit.itmo.ru/bachelor/olymp
+        title: "Отборочный этап"
+        starts_at: "2027-02-05T00:00:00+03:00"
+        ends_at: "2027-02-09T00:00:00+03:00"
+        precision: window
+        status: confirmed
+        format: "дистанционно"
+        is_online: true
+        source_url: https://olymp.itmo.ru/p/inf2027/6416
+      - id: rsosh:itmo-open-informatics-2026:final
+        advancement_paths: [["rsosh:itmo-open-informatics-2026:schedule"]]
+        terminal: true
+        kind: final
+        title: "Заключительный этап"
+        starts_at: "2027-03-21T00:00:00+03:00"
+        precision: date
+        status: confirmed
+        format: "очно"
+        is_online: false
+        source_url: https://olymp.itmo.ru/p/inf2027/6416
 
   - id: rsosh:itmo-open-physics-2026
     source_kind: RSOSH
