@@ -3,7 +3,7 @@ events:
   - id: nto:information-security-2026
     source_kind: NTO
     title: "НТО — информационная безопасность"
-    description: "Профиль старшего трека Национальной технологической олимпиады."
+    description: "Профиль старшего трека Национальной технологической олимпиады. Предварительный список команд и участников, приглашённых на финал (8–13 февраля 2027, Москва), опубликован 10 декабря 2026 в канале профиля t.me/ibnto; официальные подтверждения — после 21 декабря."
     category: cybersecurity
     tags: [nto, cybersecurity, team]
     url: https://ntcontest.ru/tracks/nto-school/proekt-novoy-bezopasnosti/informatsionnaya-bezopasnost/
@@ -44,6 +44,7 @@ events:
         title: "II этап — командный"
         starts_at: "2026-11-10T12:00:00+03:00"
         ends_at: "2026-12-12T00:00:00+03:00"
+        results_at: "2026-12-10T15:00:00+03:00"
         precision: window
         status: confirmed
         source_url: https://ntcontest.ru/tracks/nto-school/proekt-novoy-bezopasnosti/informatsionnaya-bezopasnost/
