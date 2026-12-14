@@ -52,6 +52,7 @@ uv run olymping db-upgrade
 uv run olymping doctor
 uv run olymping healthcheck
 uv run olymping vos-news --since 2026-10-26 --grep муниципальн --full
+uv run olymping vos-news --since 2026-11-01 --seen private/vos-news-seen.txt --full
 uv run pytest
 uv run ruff check .
 uv run mypy

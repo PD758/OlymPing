@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from datetime import date, datetime
+from pathlib import Path
 from urllib.parse import parse_qs
 
 import httpx
 import pytest
 
-from olymping.services.vos_news import MOSCOW, fetch_vos_news, html_to_text
+from olymping.services.vos_news import MOSCOW, VosNewsItem, fetch_vos_news, html_to_text
 
 
 def _news(news_id: int, day: str, time: str, *, link: str = "") -> dict[str, str]:
@@ -59,3 +60,33 @@ async def test_fetch_vos_news_pages_until_since() -> None:
 def test_html_to_text_keeps_table_cells_apart() -> None:
     markup = "<table><tr><td>Физика</td><td>8 ноября</td></tr><tr><td>Химия</td></tr></table>"
     assert html_to_text(markup) == "Физика 8 ноября\nХимия"
+
+
+@pytest.mark.asyncio
+async def test_vos_news_seen_file_skips_read_ids_and_records_new(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from olymping import cli
+    from olymping.services import vos_news
+
+    def item(news_id: int, minute: int) -> VosNewsItem:
+        published = datetime(2026, 12, 13, 21, minute, tzinfo=MOSCOW)
+        return VosNewsItem(news_id, published, f"n{news_id}", f"https://vos.test/{news_id}", "")
+
+    # A late-published draft keeps an older id than news already read.
+    feed = [item(7465, 59), item(7473, 56), item(7463, 54)]
+
+    async def fake_fetch(client: httpx.AsyncClient, *, since: date) -> list[VosNewsItem]:
+        return feed
+
+    monkeypatch.setattr(vos_news, "fetch_vos_news", fake_fetch)
+    seen = tmp_path / "seen"
+    seen.write_text("7473\n7463\n")
+
+    await cli._print_vos_news(date(2026, 12, 13), None, False, seen)  # pyright: ignore[reportPrivateUsage]
+    out = capsys.readouterr().out
+    assert "#7465" in out and "#7473" not in out and "#7463" not in out
+    assert seen.read_text().split() == ["7473", "7463", "7465"]
+
+    await cli._print_vos_news(date(2026, 12, 13), None, False, seen)  # pyright: ignore[reportPrivateUsage]
+    assert "0 news since 2026-12-13 not seen before" in capsys.readouterr().out

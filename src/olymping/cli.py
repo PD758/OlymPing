@@ -32,10 +32,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     news.add_argument("--grep", help="keep news whose title or text contains this substring")
     news.add_argument("--full", action="store_true", help="print the text of each news item")
+    news.add_argument(
+        "--seen",
+        type=Path,
+        metavar="FILE",
+        help="skip news whose ids are listed in FILE and append the ids printed now",
+    )
     return parser
 
 
-async def _print_vos_news(since: date, pattern: str | None, full: bool) -> None:
+def _read_seen_ids(path: Path) -> set[int]:
+    if not path.exists():
+        return set()
+    return {int(line) for line in path.read_text().split() if line.isdigit()}
+
+
+async def _print_vos_news(
+    since: date, pattern: str | None, full: bool, seen_path: Path | None = None
+) -> None:
     import httpx
 
     from olymping.services.vos_news import fetch_vos_news
@@ -46,11 +60,19 @@ async def _print_vos_news(since: date, pattern: str | None, full: bool) -> None:
     if pattern:
         needle = pattern.casefold()
         items = [i for i in items if needle in i.title.casefold() or needle in i.text.casefold()]
+    # Ids follow draft creation, not publication, so a late-published draft can carry an
+    # older id than news already read: track the set of seen ids, not the largest one.
+    seen: set[int] = _read_seen_ids(seen_path) if seen_path else set()
+    items = [item for item in items if item.id not in seen]
     for item in items:
-        print(f"{item.published_at:%Y-%m-%d %H:%M}  {item.title}\n    {item.url}")
+        print(f"{item.published_at:%Y-%m-%d %H:%M}  #{item.id}  {item.title}\n    {item.url}")
         if full and item.text:
             print("    " + item.text.replace("\n", "\n    ") + "\n")
-    print(f"{len(items)} news since {since.isoformat()}")
+    suffix = " not seen before" if seen_path else ""
+    print(f"{len(items)} news since {since.isoformat()}{suffix}")
+    if seen_path and items:
+        with seen_path.open("a") as handle:
+            handle.writelines(f"{item.id}\n" for item in reversed(items))
 
 
 async def _with_database(settings: Settings, command: str, path: Path | None = None) -> None:
@@ -124,7 +146,7 @@ def main() -> None:
         asyncio.run(run_bot(settings))
     elif command == "vos-news":
         since = args.since or (datetime.now(settings.tz).date() - timedelta(days=7))
-        asyncio.run(_print_vos_news(since, args.grep, args.full))
+        asyncio.run(_print_vos_news(since, args.grep, args.full, args.seen))
     else:
         asyncio.run(_with_database(settings, command, getattr(args, "path", None)))
         if command == "healthcheck" and not args.database_only:
