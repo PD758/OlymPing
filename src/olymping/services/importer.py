@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from olymping.models import (
     AccessStatus,
     CatalogNotice,
+    DatePrecision,
     DeliveryStatus,
     Event,
     EventInterest,
@@ -22,6 +23,7 @@ from olymping.models import (
     Milestone,
     NoticeKind,
     NotificationDelivery,
+    RecordStatus,
     UserProfile,
 )
 from olymping.schemas import CalendarDocument, EventSeed, MilestoneSeed
@@ -147,7 +149,36 @@ def format_calendar_value(value: Any) -> str:
     }.get(str(value), str(value))
 
 
-def _format_change(title: str, changed: dict[str, tuple[Any, Any]], *, window: bool = False) -> str:
+def _inclusive_day(value: Any) -> Any:
+    """A window ends at exclusive midnight; show the last included day instead."""
+    if isinstance(value, datetime):
+        local = _comparable_value(value).astimezone(ZoneInfo("Europe/Moscow"))
+        if local.hour == local.minute == local.second == 0:
+            return value - timedelta(days=1)
+    return value
+
+
+def schedule_text(
+    starts_at: datetime | None, ends_at: datetime | None, *, window: bool = False
+) -> str:
+    """Human dates of a stage; a window's exclusive midnight end shows as its last day."""
+    if starts_at is None:
+        return format_calendar_value(None)
+    when = format_calendar_value(starts_at)
+    if ends_at is not None:
+        end = format_calendar_value(_inclusive_day(ends_at) if window else ends_at)
+        if end != when:
+            when += f" — {end}"
+    return when
+
+
+def _format_change(
+    title: str,
+    changed: dict[str, tuple[Any, Any]],
+    *,
+    window: bool = False,
+    schedule: tuple[datetime | None, datetime | None] | None = None,
+) -> str:
     labels = {
         "starts_at": "Начало",
         "ends_at": "Окончание",
@@ -160,15 +191,7 @@ def _format_change(title: str, changed: dict[str, tuple[Any, Any]], *, window: b
             continue
         display_old, display_new = old, new
         if window and field == "ends_at":
-
-            def inclusive_day(value: Any) -> Any:
-                if isinstance(value, datetime):
-                    local = _comparable_value(value).astimezone(ZoneInfo("Europe/Moscow"))
-                    if local.hour == local.minute == local.second == 0:
-                        return value - timedelta(days=1)
-                return value
-
-            display_old, display_new = inclusive_day(old), inclusive_day(new)
+            display_old, display_new = _inclusive_day(old), _inclusive_day(new)
         line = (
             f"{labels[field]}: {format_calendar_value(display_old)} → "
             f"{format_calendar_value(display_new)}"
@@ -180,7 +203,34 @@ def _format_change(title: str, changed: dict[str, tuple[Any, Any]], *, window: b
                     f" (на {int(abs(seconds) / 86400)} дн. {'позже' if seconds > 0 else 'раньше'})"
                 )
         lines.append(line)
+    # A status-only change ("уточняется → подтверждено") says nothing without the dates.
+    if (
+        schedule is not None
+        and "status" in changed
+        and not {"starts_at", "ends_at"} & changed.keys()
+    ):
+        lines.append(f"Сроки: {schedule_text(*schedule, window=window)}")
     return "\n".join(lines)
+
+
+def _only_confirmed(changed: dict[str, tuple[Any, Any]], shown: set[str]) -> bool:
+    """Tentative dates became confirmed and nothing users see moved: not worth a message."""
+    if "status" not in changed or len(shown & changed.keys()) != 1:
+        return False
+    old, new = changed["status"]
+    return new == RecordStatus.CONFIRMED and old in {RecordStatus.TENTATIVE, RecordStatus.TBD}
+
+
+def _next_stage(seed: EventSeed, now: datetime) -> MilestoneSeed | None:
+    """The earliest dated stage that has not finished yet."""
+    upcoming = [
+        stage
+        for stage in seed.milestones
+        if stage.starts_at is not None
+        and stage.status != RecordStatus.CANCELLED
+        and (stage.ends_at or stage.starts_at) >= now
+    ]
+    return min(upcoming, key=lambda stage: stage.starts_at or now, default=None)
 
 
 async def _profiles(session: AsyncSession) -> list[UserProfile]:
@@ -281,12 +331,20 @@ async def upsert_event(
             setattr(event, field, value)
         if changed:
             summary.updated_events += 1
-            if create_update_notices and {"status", "title"}.intersection(changed):
-                summary.notices += await _create_update_notices(
-                    session,
-                    event,
-                    _format_change(event.title, changed),
-                )
+            if (
+                create_update_notices
+                and {"status", "title"}.intersection(changed)
+                and not _only_confirmed(changed, {"status", "title"})
+            ):
+                text = _format_change(event.title, changed)
+                if "status" in changed and (stage := _next_stage(seed, checked_at)) is not None:
+                    window = stage.precision == DatePrecision.WINDOW
+                    text += (
+                        f"\nБлижайший этап: «{stage.title}» — "
+                        f"{schedule_text(stage.starts_at, stage.ends_at, window=window)} "
+                        f"({format_calendar_value(stage.status.value)})"
+                    )
+                summary.notices += await _create_update_notices(session, event, text)
 
     existing_result = await session.execute(select(Milestone).where(Milestone.event_id == seed.id))
     existing = {item.id: item for item in existing_result.scalars()}
@@ -301,9 +359,13 @@ async def upsert_event(
                 summary.notices += await _create_update_notices(
                     session,
                     event,
-                    f"Добавлен этап «{milestone_seed.title}». "
-                    f"Начало: {format_calendar_value(milestone_seed.starts_at)}; "
-                    f"статус: {format_calendar_value(milestone_seed.status.value)}.",
+                    f"Добавлен этап «{milestone_seed.title}». Сроки: "
+                    + schedule_text(
+                        milestone_seed.starts_at,
+                        milestone_seed.ends_at,
+                        window=milestone_seed.precision == DatePrecision.WINDOW,
+                    )
+                    + f"; статус: {format_calendar_value(milestone_seed.status.value)}.",
                     milestone_id=milestone_seed.id,
                 )
             continue
@@ -325,11 +387,21 @@ async def upsert_event(
                 )
                 .values(status=DeliveryStatus.SUPERSEDED.value)
             )
-        if create_update_notices and event_existed and schedule_changed:
+        if (
+            create_update_notices
+            and event_existed
+            and schedule_changed
+            and not _only_confirmed(changed, {"starts_at", "ends_at", "status", "title"})
+        ):
             summary.notices += await _create_update_notices(
                 session,
                 event,
-                _format_change(milestone.title, changed, window=milestone.precision == "window"),
+                _format_change(
+                    milestone.title,
+                    changed,
+                    window=milestone.precision == "window",
+                    schedule=(milestone.starts_at, milestone.ends_at),
+                ),
                 milestone_id=milestone.id,
             )
     if event_existed:

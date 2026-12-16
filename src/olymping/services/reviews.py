@@ -31,7 +31,7 @@ from olymping.services.delivery import (
     retry_delay_minutes,
 )
 from olymping.services.filters import event_is_enabled
-from olymping.services.importer import format_calendar_value
+from olymping.services.importer import format_calendar_value, schedule_text
 from olymping.services.progression import stage_access, user_outcomes
 from olymping.services.users import require_admin_profile
 
@@ -43,6 +43,11 @@ Notice = CatalogNotice | OpenEventNotice
 
 class StaleReviewError(ValueError):
     pass
+
+
+def review_item_is_stale(event: Event, item: ReviewSelection) -> bool:
+    """The calendar changed after the batch was collected; approval needs a refresh."""
+    return not _snapshot_matches(event, item.snapshot_hash)
 
 
 async def refresh_review(session: AsyncSession, *, batch_id: int, actor_id: int) -> bool:
@@ -75,12 +80,18 @@ async def refresh_review(session: AsyncSession, *, batch_id: int, actor_id: int)
         if event is None:
             item.selected = False
             continue
-        lines = [f"Актуальные сведения. Статус: {format_calendar_value(event.status)}."]
+        if _snapshot_matches(event, item.snapshot_hash):
+            continue  # Unchanged events keep the exact "what changed" wording.
+        now = datetime.now(UTC)
+        lines = ["Сведения изменились, актуальные сроки:"]
+        if event.status != "confirmed":
+            lines.append(f"Олимпиада: {format_calendar_value(event.status)}.")
         for stage in event.milestones:
-            lines.append(
-                f"{stage.title}: {format_calendar_value(stage.starts_at)} "
-                f"({format_calendar_value(stage.status)})."
-            )
+            end = stage.ends_at or stage.starts_at
+            if end is not None and (end if end.tzinfo else end.replace(tzinfo=UTC)) < now:
+                continue  # Finished stages only bury what changed.
+            when = schedule_text(stage.starts_at, stage.ends_at, window=stage.precision == "window")
+            lines.append(f"{stage.title}: {when} ({format_calendar_value(stage.status)}).")
         summary = "\n".join(lines)
         item.summary = summary
         item.snapshot_hash = event_fingerprint(event)
@@ -433,7 +444,7 @@ async def decide_review(
             )
             if event is None or not _snapshot_matches(event, item.snapshot_hash):
                 raise StaleReviewError(
-                    "Данные изменились. Нажми «Обновить сведения», затем проверь пакет ещё раз."
+                    "Данные изменились. Нажми «Обновить устаревшие», затем проверь пакет ещё раз."
                 )
             # Upgrade a compatible pre-v2 decision at the point it is approved.
             # The following delivery check will then include full stage details.

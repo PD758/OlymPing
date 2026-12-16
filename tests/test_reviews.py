@@ -5,7 +5,7 @@ import pytest
 import yaml
 from aiogram.exceptions import TelegramForbiddenError
 from aiogram.methods import SendMessage
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from olymping.models import (
@@ -484,6 +484,12 @@ async def test_only_admin_can_decide_and_stale_review_is_rejected(
             await decide_review(session, batch_id=batch_id, actor_id=2, approve=True)
         with pytest.raises(AccessDeniedError):
             await toggle_review_event(session, batch_id=batch_id, actor_id=2, index=0)
+        _, keyboard = await review_page(session, batch_id)
+        buttons = [button.callback_data for row in keyboard.inline_keyboard for button in row]
+        assert f"review:refresh:{batch_id}" not in buttons  # Nothing to refresh yet.
+        before = {
+            item.event_id: item.summary for item in await session.scalars(select(ReviewSelection))
+        }
         event = await session.get(Event, "test:math")
         assert event is not None
         event.title = "Updated mathematics"
@@ -493,8 +499,26 @@ async def test_only_admin_can_decide_and_stale_review_is_rejected(
         await session.rollback()
         batch = await session.get(NotificationReview, batch_id)
         assert batch is not None and batch.status == "pending"
+        text, keyboard = await review_page(session, batch_id)
+        assert "Устарело пунктов: 1" in text
+        assert any(
+            button.text == "Обновить устаревшие (1)"
+            for row in keyboard.inline_keyboard
+            for button in row
+        )
         assert await refresh_review(session, batch_id=batch_id, actor_id=1)
         await session.commit()
+        after = {
+            item.event_id: item.summary
+            for item in await session.scalars(
+                select(ReviewSelection).execution_options(populate_existing=True)
+            )
+        }
+        # Only the changed event is rewritten; the other keeps its "what changed" text.
+        assert after["test:physics"] == before["test:physics"]
+        assert after["test:math"].startswith("Сведения изменились, актуальные сроки:")
+        text, _ = await review_page(session, batch_id)
+        assert "Устарело" not in text
         assert await decide_review(session, batch_id=batch_id, actor_id=1, approve=True)
 
 
@@ -801,6 +825,99 @@ async def test_import_reports_actual_delta_and_resolves_patch_noise(
         assert "17.09.2026" in notice.summary and "20.09.2026" in notice.summary
         assert "на 3 дн. позже" in notice.summary
         assert "starts_at" not in notice.summary
+
+
+@pytest.mark.asyncio
+async def test_status_notices_carry_dates(
+    database: tuple[AsyncEngine, async_sessionmaker[AsyncSession]],
+) -> None:
+    """Status notices carry the dates; a plain confirmation of known dates sends nothing."""
+    _, factory = database
+    now = datetime(2026, 12, 1, tzinfo=UTC)
+    stages: list[dict[str, str]] = [
+        {
+            "id": "test:status:qualifier",
+            "title": "Отбор",
+            "kind": "qualifier",
+            "status": "confirmed",
+            "precision": "window",
+            "starts_at": "2026-11-01T00:00:00+03:00",
+            "ends_at": "2026-11-10T00:00:00+03:00",
+        },
+        {
+            "id": "test:status:final",
+            "title": "Финал",
+            "kind": "final",
+            "status": "tbd",
+            "precision": "window",
+            "starts_at": "2027-01-21T00:00:00+03:00",
+            "ends_at": "2027-01-24T00:00:00+03:00",
+        },
+    ]
+    event: dict[str, object] = {
+        "id": "test:status",
+        "title": "Olympiad",
+        "source_kind": "NTO",
+        "status": "tbd",
+        "source_url": "https://example.org/",
+        "milestones": stages,
+    }
+    raw = {"calendar_version": 1, "events": [event]}
+    async with factory() as session:
+        admin = await ensure_admin_profile(session, 1, "Europe/Moscow")
+        admin.onboarding_completed = True
+        await import_document(
+            session,
+            CalendarDocument.model_validate(raw),
+            checked_at=now,
+            create_new_event_notices=False,
+        )
+        await session.commit()
+
+        event["status"] = "confirmed"
+        stages[1]["status"] = "confirmed"
+        stages.append(
+            {
+                "id": "test:status:camp",
+                "title": "Сборы",
+                "kind": "other",
+                "status": "tentative",
+                "precision": "window",
+                "starts_at": "2027-02-01T00:00:00+03:00",
+                "ends_at": "2027-02-06T00:00:00+03:00",
+            }
+        )
+        await import_document(session, CalendarDocument.model_validate(raw), checked_at=now)
+        await session.commit()
+
+        summaries = {
+            notice.milestone_id: notice.summary
+            for notice in await session.scalars(select(CatalogNotice))
+        }
+        # Confirming dates users already saw is no news; a new stage is.
+        assert summaries == {
+            "test:status:camp": (
+                "Добавлен этап «Сборы». Сроки: 01.02.2027 — 05.02.2027; статус: предварительно."
+            )
+        }
+        await session.execute(delete(CatalogNotice))
+
+        event["status"] = "tentative"
+        stages[1]["status"] = "tentative"
+        await import_document(session, CalendarDocument.model_validate(raw), checked_at=now)
+        await session.commit()
+        summaries = {
+            notice.milestone_id: notice.summary
+            for notice in await session.scalars(select(CatalogNotice))
+        }
+        # The window ends at exclusive midnight on the 24th: the last day is the 23rd.
+        assert summaries["test:status:final"] == (
+            "Финал:\nСтатус: подтверждено → предварительно\nСроки: 21.01.2027 — 23.01.2027"
+        )
+        assert summaries[None] == (
+            "Olympiad:\nСтатус: подтверждено → предварительно\n"
+            "Ближайший этап: «Финал» — 21.01.2027 — 23.01.2027 (предварительно)"
+        )
 
 
 @pytest.mark.asyncio

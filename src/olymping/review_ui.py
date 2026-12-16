@@ -9,12 +9,14 @@ from aiogram.filters import Command
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from sqlalchemy.orm import selectinload
 
 from olymping.models import Event, NotificationReview, ReviewSelection
 from olymping.services.reviews import (
     StaleReviewError,
     decide_review,
     refresh_review,
+    review_item_is_stale,
     safe_event_block,
     toggle_review_event,
 )
@@ -46,17 +48,17 @@ async def review_page(
         )
     )
     entries: list[tuple[int, ReviewSelection, Event, str]] = []
+    stale = 0
     for index, item in enumerate(items):
-        event = await session.get(Event, item.event_id)
+        event = await session.scalar(
+            select(Event).options(selectinload(Event.milestones)).where(Event.id == item.event_id)
+        )
         if event is not None:
-            entries.append(
-                (
-                    index,
-                    item,
-                    event,
-                    safe_event_block(event, [item.summary], selected=item.selected),
-                )
-            )
+            block = safe_event_block(event, [item.summary], selected=item.selected)
+            if review_item_is_stale(event, item):
+                stale += 1
+                block += "\n⚠️ <i>Календарь изменился после сбора пакета: текст устарел.</i>"
+            entries.append((index, item, event, block))
     pages: list[list[tuple[int, ReviewSelection, Event, str]]] = [[]]
     size = 0
     for entry in entries:
@@ -71,8 +73,14 @@ async def review_page(
     text = (
         f"📋 <b>Проверка рассылки №{batch_id}</b>\n"
         f"Выбрано олимпиад: {selected}/{len(items)}. Данные уже обновлены.\n"
-        "Каждому придут только подходящие ему пункты.\n\n"
+        "Каждому придут только подходящие ему пункты.\n"
     )
+    if stale:
+        text += (
+            f"⚠️ Устарело пунктов: {stale}. Пока они не обновлены, рассылка не пройдёт: "
+            "«Обновить устаревшие» заменит их текст на текущие сроки.\n"
+        )
+    text += "\n"
     text += "\n\n".join(entry[3] for entry in pages[page])
     rows = [
         [
@@ -98,13 +106,17 @@ async def review_page(
                 ),
             ]
         )
-    rows.extend(
-        [
+    if stale:
+        rows.append(
             [
                 InlineKeyboardButton(
-                    text="Обновить сведения", callback_data=f"review:refresh:{batch_id}"
+                    text=f"Обновить устаревшие ({stale})",
+                    callback_data=f"review:refresh:{batch_id}",
                 )
-            ],
+            ]
+        )
+    rows.extend(
+        [
             [
                 InlineKeyboardButton(
                     text=f"Разослать выбранное ({selected})",
