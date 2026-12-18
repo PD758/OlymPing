@@ -189,7 +189,7 @@ events:
   - id: other:femida-law-2026
     source_kind: OTHER
     title: "Межрегиональная олимпиада по праву «Фемида»"
-    description: "Олимпиада РГУП имени В. М. Лебедева по праву. Отборочный этап проходит онлайн отдельно для 9, 10 и 11 классов; заключительный этап проводится очно."
+    description: "Олимпиада РГУП имени В. М. Лебедева по праву. Отборочный этап проходит онлайн отдельно для 9, 10 и 11 классов; заключительный этап проводится очно 31 января 2027 года (начало в 9:00 МСК). Результаты отборочного этапа для 9, 10 и 11 классов выложены 17 декабря (ссылка «Результаты» на сайте олимпиады, https://cloud.mail.ru/public/H8oX/WPkhZSr6j)."
     category: law
     tags: [law, femida, rsuj]
     url: https://olymp.rgup.ru/
@@ -217,7 +217,7 @@ events:
         kind: qualifier
         title: "Отборочный этап — 9 класс"
         starts_at: "2026-11-29T00:00:00+03:00"
-        results_at: "2026-12-30T20:00:00+03:00"
+        results_at: "2026-12-17T15:06:00+03:00"
         precision: date
         status: confirmed
         is_online: true
@@ -226,7 +226,7 @@ events:
         kind: qualifier
         title: "Отборочный этап — 10 класс"
         starts_at: "2026-12-06T00:00:00+03:00"
-        results_at: "2026-12-30T20:00:00+03:00"
+        results_at: "2026-12-17T15:07:00+03:00"
         precision: date
         status: confirmed
         is_online: true
@@ -235,7 +235,7 @@ events:
         kind: qualifier
         title: "Отборочный этап — 11 класс"
         starts_at: "2026-12-13T00:00:00+03:00"
-        results_at: "2026-12-30T20:00:00+03:00"
+        results_at: "2026-12-17T15:07:00+03:00"
         precision: date
         status: confirmed
         is_online: true
